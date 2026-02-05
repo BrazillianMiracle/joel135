@@ -3,106 +3,393 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Floyd "Money" Mayweather | The TMT Empire</title>
+    <meta name="description" content="A vida, o império e o legado de 50-0 de Floyd Mayweather Jr.">
+    <title>Floyd "Money" Mayweather | The TMT Empire - Undefeated Legend</title>
+    
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@100;300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 
     <div id="loader">
-        <div class="gold-spinner"></div>
-        <p>MONEY TEAM IS LOADING...</p>
+        <div class="loader-content">
+            <div class="gold-spinner"></div>
+            <div class="loader-text">
+                <span class="tmt-text">TMT</span>
+                <p>PREPARANDO O IMPÉRIO...</p>
+            </div>
+        </div>
     </div>
 
     <nav id="navbar">
-        <div class="logo">MAYWEATHER<span>50-0</span></div>
-        <ul class="nav-links">
-            <li><a href="#home">Início</a></li>
-            <li><a href="#biografia">História</a></li>
-            <li><a href="#stats">Estatísticas</a></li>
-            <li><a href="#carreira">Carreira</a></li>
-            <li><a href="#financas">Império</a></li>
-            <li><a href="#contato">Contato</a></li>
-        </ul>
-        <div class="menu-toggle" id="mobile-menu">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
+        <div class="nav-container">
+            <div class="logo">
+                <span class="gold-text">MAYWEATHER</span>
+                <span class="record">50-0</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Início</a></li>
+                <li><a href="#biografia">Biografia</a></li>
+                <li><a href="#legado">Legado</a></li>
+                <li><a href="#carreira">Cartel</a></li>
+                <li><a href="#tecnica">A Defesa</a></li>
+                <li><a href="#financas">O Dinheiro</a></li>
+                <li><a href="#galeria">Mídia</a></li>
+                <li><a href="#faq">Perguntas</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+            <div class="nav-extra">
+                <a href="#" class="btn-shop"><i class="fas fa-shopping-bag"></i> TMT SHOP</a>
+            </div>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
         </div>
     </nav>
 
-    <header id="home" class="hero" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/1.jpg') no-repeat center center/cover;">
-        <div class="hero-content">
-            <h2 class="fade-in">THE UNDEFEATED</h2>
-            <h1 class="gold-text">FLOYD MAYWEATHER</h1>
-            <p class="sub-hero">"Hard Work. Dedication."</p>
-            <div class="hero-btns">
-                <a href="#carreira" class="btn btn-gold">Ver Cartel</a>
-                <a href="#financas" class="btn btn-outline">O Império</a>
+    <header id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-video-bg">
             </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">The Great of All Time</div>
+            <h2 class="animate-top">THE UNDEFEATED</h2>
+            <h1 class="gold-text-shimmer">FLOYD <br>MAYWEATHER</h1>
+            <p class="hero-tagline">"Hard Work. Dedication. All Roads Lead To The Money."</p>
+            
+            <div class="hero-stats-quick">
+                <div class="quick-stat">
+                    <span class="num">50</span>
+                    <span class="lab">Lutas</span>
+                </div>
+                <div class="quick-stat">
+                    <span class="num">27</span>
+                    <span class="lab">KOs</span>
+                </div>
+                <div class="quick-stat">
+                    <span class="num">0</span>
+                    <span class="lab">Derrotas</span>
+                </div>
+            </div>
+
+            <div class="hero-btns">
+                <a href="#carreira" class="btn btn-main">Explorar Cartel</a>
+                <a href="#financas" class="btn btn-sub">Lifestyle</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <span>Scroll para explorar</span>
         </div>
     </header>
 
-    <section id="biografia" class="section">
+    <section id="biografia" class="section-padding">
         <div class="container">
-            <h2 class="section-title">A Forja de um Campeão</h2>
-            <div class="bio-grid">
-                <div class="bio-text">
-                    <h3>O Início em Grand Rapids</h3>
-                    <p>Nascido em 24 de fevereiro de 1977, Floyd Joy Mayweather Jr. não escolheu o boxe; o boxe o escolheu. Filho de Floyd Mayweather Sr., um ex-pugilista de elite, o jovem Floyd cresceu em um ambiente onde o ringue era mais seguro que as ruas.</p>
-                    <p>Apesar das dificuldades familiares e da ausência temporária do pai, Floyd utilizou a disciplina esportiva como sua bússola moral. Sua carreira amadora foi nada menos que lendária, culminando no Bronze Olímpico em 1996, a última vez que o mundo o viu "perder" uma decisão.</p>
+            <div class="section-header">
+                <span class="subtitle">A História Por Trás do Mito</span>
+                <h2 class="title gold-text">A Forja de um Campeão</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="bio-wrapper">
+                <div class="bio-main-content">
+                    <div class="bio-image-box">
+                        <img src="images/young-floyd.jpg" alt="Floyd Mayweather Início" onerror="this.src='https://via.placeholder.com/600x800/111/D4AF37?text=YOUNG+FLOYD'">
+                        <div class="experience-badge">25+ Anos de Domínio</div>
+                    </div>
+                    
+                    <div class="bio-text-area">
+                        <h3>O Menino de Grand Rapids</h3>
+                        <p>Nascido em 24 de fevereiro de 1977, em Grand Rapids, Michigan, Floyd Joy Mayweather Jr. carregava o destino nos punhos. Em uma casa onde as dificuldades financeiras e o vício eram vizinhos próximos, o boxe surgiu não como opção, mas como sobrevivência.</p>
+                        
+                        <p>Filho de Floyd Sr. e sobrinho de Roger Mayweather, Floyd foi moldado pela ética de trabalho implacável da família. Desde os 7 anos, ele era visto na academia, muitas vezes sozinho, repetindo exaustivamente os mesmos movimentos de defesa que um dia o tornariam intocável.</p>
+                        
+                        <blockquote>
+                            "Não importa o que aconteça lá fora, quando eu entro no ringue, eu estou em casa. É o único lugar onde eu tenho controle total."
+                        </blockquote>
+
+                        <div class="bio-timeline-mini">
+                            <div class="time-item">
+                                <strong>1993:</strong> Campeão do National Golden Gloves.
+                            </div>
+                            <div class="time-item">
+                                <strong>1996:</strong> Medalha de Bronze nas Olimpíadas de Atlanta.
+                            </div>
+                            <div class="time-item">
+                                <strong>1998:</strong> Primeiro Título Mundial (WBC Super Featherweight).
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="bio-stats-box">
-                    <div class="stat-item">
-                        <span class="stat-num" data-target="50">0</span>
-                        <span class="stat-label">Vitórias Profissionais</span>
+
+                <div class="bio-extended-info">
+                    <div class="info-card">
+                        <i class="fas fa-dumbbell"></i>
+                        <h4>Treinamento Insano</h4>
+                        <p>Treinos às 3 da manhã, corridas de 10km no calor de Las Vegas e uma disciplina alimentar que ignora feriados.</p>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-num" data-target="27">0</span>
-                        <span class="stat-label">Nocautes (KO)</span>
+                    <div class="info-card">
+                        <i class="fas fa-brain"></i>
+                        <h4>QI de Ringue</h4>
+                        <p>Considerado o maior estrategista da história, capaz de ajustar seu plano de luta em segundos.</p>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-num" data-target="15">0</span>
-                        <span class="stat-label">Títulos Mundiais</span>
+                    <div class="info-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Defesa Impenetrável</h4>
+                        <p>O criador do estilo Philly Shell moderno, onde o ombro é a principal arma defensiva.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="carreira" class="section career-bg">
+    <section id="legado" class="section-padding bg-darker">
         <div class="container">
-            <h2 class="section-title gold-text">A Jornada para o 50-0</h2>
-            <div class="search-box">
-                <input type="text" id="fightSearch" placeholder="Busque por um adversário (ex: Pacquiao, Canelo)...">
+            <h2 class="title text-center gold-text">Conquistas Mundiais</h2>
+            <p class="text-center">Floyd dominou o mundo em 5 divisões de peso diferentes.</p>
+
+            <div class="table-container">
+                <table class="luxury-table">
+                    <thead>
+                        <tr>
+                            <th>Categoria de Peso</th>
+                            <th>Entidade</th>
+                            <th>Ano da Conquista</th>
+                            <th>Defesas de Cinturão</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Super Featherweight</td>
+                            <td>WBC</td>
+                            <td>1998 - 2001</td>
+                            <td>8 Defesas</td>
+                        </tr>
+                        <tr>
+                            <td>Lightweight</td>
+                            <td>WBC</td>
+                            <td>2002 - 2003</td>
+                            <td>3 Defesas</td>
+                        </tr>
+                        <tr>
+                            <td>Super Lightweight</td>
+                            <td>WBC</td>
+                            <td>2005</td>
+                            <td>1 Defesa</td>
+                        </tr>
+                        <tr>
+                            <td>Welterweight</td>
+                            <td>IBF, WBC, WBA, WBO</td>
+                            <td>2006 - 2015</td>
+                            <td>Várias vezes unificado</td>
+                        </tr>
+                        <tr>
+                            <td>Light Middleweight</td>
+                            <td>WBC, WBA</td>
+                            <td>2007 - 2013</td>
+                            <td>Lutas Históricas (De La Hoya, Canelo)</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-            <div id="fight-container" class="fight-grid">
+        </div>
+    </section>
+
+    <section id="carreira" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="title gold-text">O Cartel Invencível</h2>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all">Todas as Lutas</button>
+                    <button class="filter-btn" data-filter="ko">Nocautes</button>
+                    <button class="filter-btn" data-filter="decision">Decisões</button>
+                    <button class="filter-btn" data-filter="title">Lutas por Título</button>
+                </div>
+            </div>
+
+            <div id="fight-grid" class="fight-grid-container">
+                <div class="fight-placeholder">
+                    <i class="fas fa-sync-alt fa-spin"></i>
+                    <p>Carregando registros oficiais da Nevada State Athletic Commission...</p>
+                </div>
+            </div>
+
+            <div class="cartel-analysis">
+                <h3>Análise dos Números</h3>
+                <p>O recorde de 50-0 de Mayweather não é apenas sobre números, é sobre a qualidade da oposição. Floyd enfrentou 22 campeões mundiais ao longo de sua trajetória. Em suas lutas, ele raramente foi atingido por mais de 20% dos golpes lançados por seus adversários, uma estatística defensiva que o coloca no topo da era CompuBox.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tecnica" class="section-padding tech-section">
+        <div class="container grid-2">
+            <div class="tech-info">
+                <h2 class="gold-text">A Ciência da Defesa</h2>
+                <p>Enquanto a maioria dos boxeadores se foca no ataque, Mayweather tratava a defesa como uma forma de arte. A técnica <strong>Philly Shell</strong> (ou Shoulder Roll) era sua assinatura.</p>
+                
+                <ul class="tech-list">
+                    <li>
+                        <i class="fas fa-check-circle gold-text"></i>
+                        <strong>Posicionamento do Ombro:</strong> O ombro esquerdo protege o queixo contra ganchos e diretos.
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle gold-text"></i>
+                        <strong>Mão Direita:</strong> Fica posicionada para bloquear jabs e contra-atacar instantaneamente.
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle gold-text"></i>
+                        <strong>Trabalho de Pés:</strong> Movimentação lateral que obriga o adversário a "caçar" sombras.
+                    </li>
+                </ul>
+            </div>
+            <div class="tech-visualization">
+                <div class="tech-box">
+                    <span>ANÁLISE BIOMÉTRICA</span>
+                    <div class="radar-chart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="financas" class="section-padding gold-bg-gradient">
+        <div class="container">
+            <h2 class="title text-center dark-text">O Império "Money"</h2>
+            <p class="text-center dark-text">20 Curiosidades sobre a maior fortuna da história do esporte.</p>
+
+            <div id="finance-grid" class="finance-grid">
+                </div>
+
+            <div class="net-worth-display">
+                <span class="label">Patrimônio Estimado:</span>
+                <span class="value">$1,200,000,000+</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="section-padding">
+        <div class="container">
+            <h2 class="title gold-text text-center">Galeria TMT</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="images/g1.jpg" alt="Moment 1" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+1'"></div>
+                <div class="gallery-item"><img src="images/g2.jpg" alt="Moment 2" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+2'"></div>
+                <div class="gallery-item"><img src="images/g3.jpg" alt="Moment 3" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+3'"></div>
+                <div class="gallery-item"><img src="images/g4.jpg" alt="Moment 4" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+4'"></div>
+                <div class="gallery-item"><img src="images/g5.jpg" alt="Moment 5" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+5'"></div>
+                <div class="gallery-item"><img src="images/g6.jpg" alt="Moment 6" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+6'"></div>
+                <div class="gallery-item"><img src="images/g7.jpg" alt="Moment 7" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+7'"></div>
+                <div class="gallery-item"><img src="images/g8.jpg" alt="Moment 8" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+8'"></div>
+                <div class="gallery-item"><img src="images/g9.jpg" alt="Moment 9" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+9'"></div>
+                <div class="gallery-item"><img src="images/g10.jpg" alt="Moment 10" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+10'"></div>
+                <div class="gallery-item"><img src="images/g11.jpg" alt="Moment 11" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+11'"></div>
+                <div class="gallery-item"><img src="images/g12.jpg" alt="Moment 12" onerror="this.src='https://via.placeholder.com/400x400/111/D4AF37?text=MOMENT+12'"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section-padding bg-darker">
+        <div class="container">
+            <h2 class="title gold-text text-center">Perguntas Frequentes</h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-question">Quantas vezes Floyd Mayweather foi derrubado? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Oficialmente, Floyd foi contado como "knockdown" apenas uma vez em sua carreira, contra Carlos Hernandez em 2001, mas foi devido a uma lesão na mão que o fez tocar o chão, não por um golpe direto.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Qual foi a luta que mais rendeu dinheiro? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">A luta contra Manny Pacquiao em 2015 detém o recorde, gerando mais de $400 milhões em PPV, com Floyd levando aproximadamente $250 milhões.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Por que ele mudou o apelido de "Pretty Boy" para "Money"? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">A mudança ocorreu quando ele se tornou seu próprio empresário e começou a bater recordes de bilheteria, focando na ostentação e no marketing de sua riqueza.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Ele realmente se aposentou? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Profissionalmente sim, com 50-0. No entanto, ele continua realizando lutas de exibição lucrativas ao redor do mundo.</div>
+                </div>
                 </div>
         </div>
     </section>
 
-    <section id="financas" class="section gold-section">
+    <section id="contato" class="section-padding contact-bg">
         <div class="container">
-            <h2 class="section-title dark-text">O Império Financeiro</h2>
-            <div class="curiosity-slider">
-                <div id="curiosity-grid" class="curiosity-grid"></div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2 class="gold-text">Junte-se à TMT</h2>
+                    <p>Receba atualizações exclusivas sobre o império Mayweather, novos lançamentos da marca e eventos.</p>
+                    <div class="social-icons-large">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form-box">
+                    <form id="tmt-form">
+                        <div class="input-group">
+                            <input type="text" placeholder="Seu Nome Completo" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" placeholder="Seu Melhor E-mail" required>
+                        </div>
+                        <div class="input-group">
+                            <textarea placeholder="Sua Mensagem ou Proposta Comercial" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold-full">Enviar Mensagem</button>
+                    </form>
+                </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">TMT<span>THE MONEY TEAM</span></div>
-            <p>&copy; 2026 Tributo a Floyd Mayweather. Todos os direitos reservados.</p>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="gold-text">TMT</h2>
+                    <p>THE MONEY TEAM OFFICIAL</p>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="links-col">
+                        <h4>Navegação</h4>
+                        <ul>
+                            <li><a href="#home">Início</a></li>
+                            <li><a href="#biografia">História</a></li>
+                            <li><a href="#carreira">Cartel</a></li>
+                        </ul>
+                    </div>
+                    <div class="links-col">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="#">Privacidade</a></li>
+                            <li><a href="#">Termos de Uso</a></li>
+                            <li><a href="#">Imprensa</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 TMT Empire. Site desenvolvido para fins educacionais e tributo ao atleta. Floyd Mayweather Jr. e TMT são marcas registradas.</p>
+                <div class="dev-credit">Developed with Hard Work & Dedication.</div>
             </div>
         </div>
     </footer>
 
+    <a href="#home" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
     <script src="script.js"></script>
-</body>
+    
+    </body>
 </html>

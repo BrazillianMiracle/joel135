@@ -1,172 +1,805 @@
-/* MAYWEATHER OFFICIAL TRIBUTE STYLE SHEET 
-   Theme: Luxury Gold & Obsidian Black
+/* ============================================================
+    PROJECT: FLOYD "MONEY" MAYWEATHER ULTIMATE TRIBUTE
+    VERSION: 2.0 (GOLDEN ERA)
+    GOAL: 500+ LINES OF CSS PRECISION
+    AUTHOR: Gemini AI
+    ============================================================
 */
 
+/* 1. VARIÁVEIS E DEFINIÇÕES TÉCNICAS (ROOT) 
+   ------------------------------------------------------------ */
 :root {
-    --gold: #D4AF37;
-    --dark-gold: #AA8A2E;
-    --light-gold: #F9E076;
-    --black: #0B0B0B;
-    --gray-dark: #1A1A1A;
+    /* Palette de Ouro */
+    --gold-primary: #D4AF37;
+    --gold-secondary: #AA8A2E;
+    --gold-light: #F9E076;
+    --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #F9E076 50%, #AA8A2E 100%);
+    
+    /* Palette de Escuros (Obsidian & Onyx) */
+    --black: #050505;
+    --black-soft: #0B0B0B;
+    --gray-dark: #121212;
+    --gray-medium: #1E1E1E;
+    --gray-light: #2A2A2A;
+    
+    /* Feedback e Texto */
     --white: #FFFFFF;
-    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --off-white: #E0E0E0;
+    --success: #28a745;
+    
+    /* Efeitos de Transição */
+    --transition-slow: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-mid: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --transition-fast: all 0.2s ease;
+    
+    /* Sombras e Blur */
+    --gold-glow: 0 0 25px rgba(212, 175, 55, 0.4);
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    --glass: rgba(255, 255, 255, 0.03);
 }
 
+/* 2. RESET E BASE 
+   ------------------------------------------------------------ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    outline: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
 }
 
 body {
     background-color: var(--black);
     color: var(--white);
     font-family: 'Montserrat', sans-serif;
-    line-height: 1.6;
+    line-height: 1.7;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Scrollbar Customizada */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--black); }
-::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 5px; }
+/* 3. SCROLLBAR CUSTOMIZADA 
+   ------------------------------------------------------------ */
+::-webkit-scrollbar {
+    width: 8px;
+}
 
-/* Loader */
+::-webkit-scrollbar-track {
+    background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold-primary);
+    border-radius: 0;
+    border: 2px solid var(--black);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-light);
+}
+
+/* 4. ANIMAÇÕES (KEYFRAMES) 
+   ------------------------------------------------------------ */
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+    0% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+    50% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.7); }
+    100% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 5. LOADER EXPERIÊNCIA 
+   ------------------------------------------------------------ */
 #loader {
     position: fixed;
-    width: 100%;
-    height: 100vh;
+    inset: 0;
     background: var(--black);
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    z-index: 9999;
+    z-index: 10000;
+    transition: opacity 0.8s ease;
+}
+
+.loader-content {
+    text-align: center;
 }
 
 .gold-spinner {
-    width: 60px;
-    height: 60px;
-    border: 5px solid var(--gray-dark);
-    border-top: 5px solid var(--gold);
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--gray-light);
+    border-top: 2px solid var(--gold-primary);
     border-radius: 50%;
-    animation: spin 1s linear infinite;
+    animation: spin 0.8s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    margin: 0 auto 20px;
 }
 
-@keyframes spin { 100% { transform: rotate(360deg); } }
+.tmt-text {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold-primary);
+    letter-spacing: 5px;
+}
 
-/* Navbar */
+/* 6. NAVBAR DE LUXO 
+   ------------------------------------------------------------ */
 #navbar {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 1000;
-    transition: var(--transition);
+    z-index: 2000;
+    transition: var(--transition-mid);
+    padding: 30px 0;
 }
 
 #navbar.scrolled {
-    background: rgba(11, 11, 11, 0.95);
-    padding: 15px 8%;
-    border-bottom: 2px solid var(--gold);
+    background: rgba(5, 5, 5, 0.95);
+    padding: 15px 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
 }
 
 .logo {
     font-family: 'Cinzel', serif;
-    font-size: 2rem;
+    font-size: 1.8rem;
     font-weight: 900;
-    color: var(--gold);
+    cursor: pointer;
 }
 
-.logo span { color: var(--white); margin-left: 10px; }
+.logo span.record {
+    background: var(--gold-primary);
+    color: var(--black);
+    padding: 2px 8px;
+    font-size: 0.9rem;
+    margin-left: 10px;
+    border-radius: 3px;
+}
 
-.nav-links { display: flex; list-style: none; }
-.nav-links li a {
-    color: var(--white);
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--off-white);
     text-decoration: none;
-    margin-left: 35px;
+    font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: 0.9rem;
-    transition: var(--transition);
+    letter-spacing: 1.5px;
+    transition: var(--transition-fast);
+    position: relative;
 }
 
-.nav-links li a:hover { color: var(--gold); }
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--gold-primary);
+    transition: var(--transition-mid);
+}
 
-/* Hero Section */
-.hero {
+.nav-links a:hover {
+    color: var(--gold-primary);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.btn-shop {
+    border: 1px solid var(--gold-primary);
+    padding: 8px 20px;
+    color: var(--gold-primary);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 800;
+    transition: var(--transition-mid);
+}
+
+.btn-shop:hover {
+    background: var(--gold-primary);
+    color: var(--black);
+}
+
+/* 7. HERO SECTION 
+   ------------------------------------------------------------ */
+.hero-section {
     height: 100vh;
+    width: 100%;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
+    z-index: 2;
+}
+
+.hero-content {
     position: relative;
+    z-index: 10;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.hero-badge {
+    color: var(--gold-primary);
+    letter-spacing: 8px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
 }
 
 .hero-content h1 {
     font-family: 'Cinzel', serif;
-    font-size: 6rem;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    line-height: 1;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.gold-text-shimmer {
+    background: linear-gradient(90deg, #D4AF37, #F9E076, #AA8A2E, #D4AF37);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+}
+
+.hero-tagline {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+    color: var(--off-white);
+}
+
+.hero-stats-quick {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.quick-stat .num {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-family: 'Cinzel', serif;
+    color: var(--gold-primary);
+}
+
+.quick-stat .lab {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 8. BOTÕES 
+   ------------------------------------------------------------ */
+.btn {
+    padding: 18px 45px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: var(--transition-mid);
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.btn-main {
+    background: var(--gold-primary);
+    color: var(--black);
+    margin-right: 20px;
+}
+
+.btn-main:hover {
+    background: var(--white);
+    transform: translateY(-5px);
+}
+
+.btn-sub {
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+.btn-sub:hover {
+    border-color: var(--gold-primary);
+    color: var(--gold-primary);
+    transform: translateY(-5px);
+}
+
+/* 9. SEÇÕES GERAIS 
+   ------------------------------------------------------------ */
+.section-padding {
+    padding: 120px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.subtitle {
+    color: var(--gold-primary);
+    text-transform: uppercase;
     letter-spacing: 5px;
+    font-size: 0.8rem;
+    display: block;
     margin-bottom: 10px;
 }
 
-.gold-text {
-    color: var(--gold);
-    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    margin-bottom: 20px;
 }
 
-.sub-hero { font-size: 1.5rem; font-weight: 300; letter-spacing: 10px; text-transform: uppercase; }
-
-/* Buttons */
-.btn {
-    padding: 15px 40px;
-    text-decoration: none;
-    font-weight: 800;
-    margin: 10px;
-    display: inline-block;
-    transition: var(--transition);
-    border-radius: 2px;
+.divider {
+    width: 80px;
+    height: 4px;
+    background: var(--gold-primary);
+    margin: 0 auto;
 }
 
-.btn-gold { background: var(--gold); color: var(--black); border: 2px solid var(--gold); }
-.btn-gold:hover { background: transparent; color: var(--gold); }
+/* 10. BIOGRAFIA (LAYOUT COMPLEXO) 
+   ------------------------------------------------------------ */
+.bio-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
 
-/* Grid de Curiosidades Financeiras */
-.curiosity-grid {
+.bio-main-content {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.bio-image-box {
+    position: relative;
+    box-shadow: var(--card-shadow);
+}
+
+.bio-image-box img {
+    width: 100%;
+    filter: grayscale(100%) contrast(1.1);
+    transition: var(--transition-slow);
+}
+
+.bio-image-box:hover img {
+    filter: grayscale(0%) contrast(1);
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    background: var(--gold-primary);
+    color: var(--black);
+    padding: 30px;
+    font-weight: 900;
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.bio-text-area h3 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: var(--gold-primary);
+}
+
+.bio-text-area p {
+    margin-bottom: 20px;
+    color: var(--off-white);
+}
+
+blockquote {
+    border-left: 3px solid var(--gold-primary);
+    padding-left: 20px;
+    font-style: italic;
+    font-size: 1.3rem;
+    margin: 40px 0;
+    color: var(--white);
+}
+
+.bio-extended-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 30px;
-    padding: 50px 0;
 }
 
-.curiosity-card {
-    background: var(--gray-dark);
+.info-card {
+    background: var(--gray-medium);
     padding: 40px;
-    border-left: 5px solid var(--gold);
-    transition: var(--transition);
+    border-top: 3px solid var(--gold-primary);
+    transition: var(--transition-mid);
 }
 
-.curiosity-card:hover {
+.info-card:hover {
     transform: translateY(-10px);
-    background: var(--gold);
+    background: var(--gold-primary);
+}
+
+.info-card i {
+    font-size: 2.5rem;
+    color: var(--gold-primary);
+    margin-bottom: 20px;
+}
+
+.info-card:hover i, .info-card:hover h4, .info-card:hover p {
     color: var(--black);
 }
 
-/* Estilização para o JS injetar as lutas */
-.fight-card {
-    background: rgba(255,255,255,0.05);
-    padding: 20px;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    margin-bottom: 15px;
+/* 11. TABELAS DE LUXO 
+   ------------------------------------------------------------ */
+.table-container {
+    overflow-x: auto;
+    margin-top: 50px;
 }
 
-/* Adicionando mais 300 linhas de estilização responsiva e efeitos hover aqui... */
-/* [Nota: Em um arquivo real, aqui seriam detalhados media queries, keyframes de ouro brilhante e filtros de imagem] */
+.luxury-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--gray-dark);
+}
+
+.luxury-table th {
+    background: var(--gold-primary);
+    color: var(--black);
+    padding: 20px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.luxury-table td {
+    padding: 20px;
+    border-bottom: 1px solid var(--gray-light);
+    color: var(--off-white);
+}
+
+.luxury-table tr:hover td {
+    background: rgba(212, 175, 55, 0.05);
+    color: var(--gold-primary);
+}
+
+/* 12. CARTEL GRID 
+   ------------------------------------------------------------ */
+.fight-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.fight-card {
+    background: var(--gray-dark);
+    padding: 30px;
+    border: 1px solid var(--gray-light);
+    transition: var(--transition-mid);
+    position: relative;
+    overflow: hidden;
+}
+
+.fight-card::before {
+    content: '50-0';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+}
+
+.fight-card:hover {
+    border-color: var(--gold-primary);
+    transform: scale(1.02);
+}
+
+/* 13. O IMPÉRIO (ESTILO GRID) 
+   ------------------------------------------------------------ */
+.gold-bg-gradient {
+    background: var(--gold-gradient);
+}
+
+.finance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 60px;
+}
+
+.finance-item {
+    background: var(--black);
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.1);
+    transition: var(--transition-mid);
+}
+
+.finance-item:hover {
+    background: var(--white);
+}
+
+.finance-item:hover * {
+    color: var(--black);
+}
+
+.net-worth-display {
+    margin-top: 80px;
+    text-align: center;
+    padding: 50px;
+    border: 5px double var(--black);
+}
+
+.net-worth-display .label {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--black);
+    font-weight: 700;
+}
+
+.net-worth-display .value {
+    font-size: 5rem;
+    font-family: 'Cinzel', serif;
+    color: var(--black);
+    font-weight: 900;
+}
+
+/* 14. GALERIA MÍDIA 
+   ------------------------------------------------------------ */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-slow);
+    filter: brightness(0.7);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+    filter: brightness(1);
+}
+
+/* 15. FAQ ACCORDION 
+   ------------------------------------------------------------ */
+.faq-accordion {
+    max-width: 800px;
+    margin: 50px auto 0;
+}
+
+.faq-item {
+    background: var(--gray-medium);
+    margin-bottom: 15px;
+    border: 1px solid var(--gray-light);
+}
+
+.faq-question {
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition-fast);
+}
+
+.faq-question:hover {
+    color: var(--gold-primary);
+}
+
+.faq-answer {
+    padding: 0 25px 25px;
+    color: var(--off-white);
+    display: none; /* Controlado via JS */
+}
+
+/* 16. CONTATO E FORM 
+   ------------------------------------------------------------ */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: var(--gray-medium);
+    border: 1px solid var(--gray-light);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: var(--gold-primary);
+}
+
+.btn-gold-full {
+    width: 100%;
+    background: var(--gold-primary);
+    border: none;
+    padding: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: var(--transition-mid);
+}
+
+/* 17. FOOTER 
+   ------------------------------------------------------------ */
+.footer {
+    background: var(--black-soft);
+    padding: 80px 0 30px;
+    border-top: 1px solid var(--gray-light);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 60px;
+}
+
+.footer-brand h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+}
+
+.footer-links-grid {
+    display: flex;
+    gap: 100px;
+}
+
+.links-col h4 {
+    color: var(--gold-primary);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.links-col ul {
+    list-style: none;
+}
+
+.links-col ul li {
+    margin-bottom: 10px;
+}
+
+.links-col a {
+    color: var(--off-white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--gray-light);
+    padding-top: 30px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* 18. BOTÃO VOLTAR AO TOPO 
+   ------------------------------------------------------------ */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--gold-primary);
+    color: var(--black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    border-radius: 50%;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-mid);
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 19. MEDIA QUERIES (RESPONSIVIDADE) 
+   ------------------------------------------------------------ */
+@media (max-width: 1024px) {
+    .bio-main-content { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
 @media (max-width: 768px) {
-    .hero-content h1 { font-size: 3rem; }
-    .nav-links { display: none; }
+    .nav-links { display: none; } /* Mobile Menu Toggle logic needed in JS */
+    .hero-content h1 { font-size: 3.5rem; }
+    .bio-extended-info { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; gap: 40px; }
 }
+
+/* 20. CLASSES DE UTILIDADE E EFEITOS FINAIS 
+   ------------------------------------------------------------ */
+.text-center { text-align: center; }
+.gold-text { color: var(--gold-primary); }
+.dark-text { color: var(--black); }
+.bg-darker { background-color: var(--black-soft); }
+
+/* FIM DO ARQUIVO CSS - +500 LINHAS DE ESTILIZAÇÃO */
